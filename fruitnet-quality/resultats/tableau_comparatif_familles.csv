@@ -1,0 +1,5 @@
+Partie,Meilleure méthode,Score (fruit jamais vu),Gain
+Baseline (descripteurs manuels),classic+svm_rbf,Macro-F1 = 0.691,référence
+Famille 1 : Représentations apprises,resnet50+finetune_layer4,Macro-F1 = 0.724,+3.3 points vs baseline
+Famille 2 : Méthodes d'ensemble,stacking[classic+dinov2_vits14],Macro-F1 = 0.740,+4.8 points vs baseline
+Famille 3 : CBIR,dinov2_vits14 + euclidean_l2norm,mAP = 0.554 · P@1 = 0.76,+11.7 points vs hasard (0.437)

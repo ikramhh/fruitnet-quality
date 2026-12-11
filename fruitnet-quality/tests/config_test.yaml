@@ -1,0 +1,24 @@
+# Configuration réduite pour le test de bout en bout sur données synthétiques (CPU).
+seed: 42
+data_root: data/synthetic
+work_dir: outputs_test
+fruits: [apple, banana, guava, lime, orange, pomegranate]
+qualities: [good, mixed, bad]
+tuning_subsample: 200
+max_per_cell: 15
+classic: {img_size: 96, blocks: [hsv, moments, lbp, glcm]}
+deep:
+  pretrained: false
+  img_size: 224
+  batch_size: 16
+  num_workers: 0
+  backbones: [resnet50, vit_b16, dinov2_vits14, mae_vitb16]
+autoencoder: {img_size: 64, latent_dim: 32, epochs: 2, batch_size: 32, lr: 0.001}
+finetune: {epochs: 1, batch_size: 16, lr_backbone: 0.0001, lr_head: 0.001}
+ensembles: {feature_sets: [classic, dinov2_vits14], rf_trees: 50, boost_rounds: 30}
+cbir:
+  feature_sets: [classic, autoencoder, resnet50, dinov2_vits14]
+  pca_dim: 16
+  ks: [1, 5, 10]
+  max_queries: 30
+demo: {backbone: dinov2_vits14, n_similar: 6}

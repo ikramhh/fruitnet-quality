@@ -1,0 +1,56 @@
+# Configuration unique du projet. Toutes les expériences lisent ce fichier.
+seed: 42
+
+# Dossier où FruitNet a été décompressé (il peut contenir des sous-dossiers
+# comme "Good Quality_Fruits/Apple_Good/..."). Le parseur est tolérant.
+data_root: data/FruitNet       # sur Colab : /content/data/FruitNet
+work_dir: outputs
+
+fruits: [apple, banana, guava, lime, orange, pomegranate]
+qualities: [good, mixed, bad]          # ordre des classes 0, 1, 2
+
+# Sous-échantillon (stratifié) utilisé pour régler les hyperparamètres
+# par GroupKFold interne sur les fruits d'entraînement.
+tuning_subsample: 4000
+# Plafond d'images par case (fruit x qualité) pour les modèles coûteux
+# (SVM, stacking). Réduit le temps de calcul et le déséquilibre.
+max_per_cell: 600
+
+classic:
+  img_size: 128
+  blocks: [hsv, moments, lbp, glcm]   # HOG est testé à part (ablation)
+
+deep:
+  pretrained: true          # false = poids aléatoires (tests hors-ligne uniquement)
+  img_size: 224
+  batch_size: 64
+  num_workers: 2
+  backbones: [resnet50, vit_b16, dinov2_vits14, mae_vitb16]
+
+autoencoder:
+  img_size: 64
+  latent_dim: 128
+  epochs: 15
+  batch_size: 128
+  lr: 0.001
+
+finetune:
+  epochs: 4
+  batch_size: 32
+  lr_backbone: 0.0001
+  lr_head: 0.001
+
+ensembles:
+  feature_sets: [classic, dinov2_vits14]
+  rf_trees: 200
+  boost_rounds: 200
+
+cbir:
+  feature_sets: [classic, autoencoder, resnet50, dinov2_vits14]
+  pca_dim: 64               # pour la distance de Mahalanobis
+  ks: [1, 5, 10]
+  max_queries: 300          # requêtes par fruit test
+
+demo:
+  backbone: dinov2_vits14
+  n_similar: 6
